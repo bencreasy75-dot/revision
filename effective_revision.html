@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 4 R's of Effective Revision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* 3D Flip Container */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            cursor: pointer;
+            height: 420px; /* Fixed height for consistency */
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        /* Toggle class for JS */
+        .flip-card.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .arrow-connector {
+            position: absolute;
+            top: 50%;
+            right: -1.5rem;
+            transform: translateY(-50%);
+            z-index: 10;
+            color: #9CA3AF;
+        }
+
+        @media (max-width: 768px) {
+            .arrow-connector { display: none; }
+            .mobile-arrow {
+                display: flex;
+                justify-content: center;
+                margin: 1rem 0;
+                color: #9CA3AF;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-arrow { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
+
+    <!-- Header Section -->
+    <div class="text-center max-w-3xl mb-12">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
+            The 4 R's of Revision
+        </h1>
+        <p class="text-lg text-slate-600">
+            Click any card to see a <strong>Worked Example</strong> from page 1 of your workbook.
+        </p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="max-w-7xl w-full">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+
+            <!-- STEP 1: REVIEW -->
+            <div class="relative group">
+                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <!-- FRONT -->
+                        <div class="flip-card-front bg-white p-6 border-t-4 border-blue-500">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 text-blue-600 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">1. Review</h2>
+                            <h3 class="text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3">Identify Learning Gaps</h3>
+                            <p class="text-slate-600 text-sm mb-4">Use the Topic Grids on <strong>Pages 2 & 3</strong>.</p>
+                            <ul class="text-left text-xs text-slate-500 space-y-2 w-full bg-slate-50 p-3 rounded-lg flex-grow">
+                                <li class="flex items-start"><span class="mr-2 text-blue-500">•</span><span>Write down what you remember.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-blue-500">•</span><span>Use revisit.work links to fill in blanks.</span></li>
+                            </ul>
+                            <div class="mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-widest italic">Click to see example</div>
+                        </div>
+                        <!-- BACK -->
+                        <div class="flip-card-back p-6 flex flex-col justify-center bg-blue-50 border-blue-200">
+                            <h4 class="text-blue-800 font-bold mb-2">Worked Example: Review</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+                                "What a good one looks like": The student identifies a topic like 'Photosynthesis'. They fill the grid with black pen for memory, then add missing info in red pen using the online resources provided.
+                            </p>
+                            <div class="text-[10px] text-blue-500 font-bold uppercase">Click to flip back</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow-connector hidden md:block">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </div>
+                <div class="mobile-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </div>
+            </div>
+
+            <!-- STEP 2: RESTRUCTURE -->
+            <div class="relative group">
+                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <!-- FRONT -->
+                        <div class="flip-card-front bg-white p-6 border-t-4 border-amber-500">
+                            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-4 text-amber-600 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">2. Restructure</h2>
+                            <h3 class="text-sm font-semibold text-amber-600 uppercase tracking-wide mb-3">Create Flashcards</h3>
+                            <p class="text-slate-600 text-sm mb-4">Transform notes onto <strong>Pages 4 & 5</strong>.</p>
+                            <ul class="text-left text-xs text-slate-500 space-y-2 w-full bg-slate-50 p-3 rounded-lg flex-grow">
+                                <li class="flex items-start"><span class="mr-2 text-amber-500">•</span><span>Focus on info you couldn't remember.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-amber-500">•</span><span>Create simple Question/Answer pairs.</span></li>
+                            </ul>
+                            <div class="mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-widest italic">Click to see example</div>
+                        </div>
+                        <!-- BACK -->
+                        <div class="flip-card-back p-6 flex flex-col justify-center bg-amber-50 border-amber-200">
+                            <h4 class="text-amber-800 font-bold mb-2">Worked Example: Restructure</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+                                "What a good one looks like": The student selects the 'red pen' items from Step 1. They write a specific question on the 'Front' side of the workbook and the precise answer on the 'Back' side, folding the page as instructed.
+                            </p>
+                            <div class="text-[10px] text-amber-500 font-bold uppercase">Click to flip back</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow-connector hidden md:block">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </div>
+                <div class="mobile-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </div>
+            </div>
+
+            <!-- STEP 3: RETRIEVE -->
+            <div class="relative group">
+                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <!-- FRONT -->
+                        <div class="flip-card-front bg-white p-6 border-t-4 border-emerald-500">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 text-emerald-600 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1.26C5.19 14.47 4 12.38 4 10a7 7 0 0 1 8-7Z"/></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">3. Retrieve</h2>
+                            <h3 class="text-sm font-semibold text-emerald-600 uppercase tracking-wide mb-3">Front to Back</h3>
+                            <p class="text-slate-600 text-sm mb-4">Test using flashcards on <strong>Pages 4 & 5</strong>.</p>
+                            <ul class="text-left text-xs text-slate-500 space-y-2 w-full bg-slate-50 p-3 rounded-lg flex-grow">
+                                <li class="flex items-start"><span class="mr-2 text-emerald-500">•</span><span>Look at Question/Keyword (Front).</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-emerald-500">•</span><span>Recall Answer from memory.</span></li>
+                            </ul>
+                            <div class="mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-widest italic">Click to see example</div>
+                        </div>
+                        <!-- BACK -->
+                        <div class="flip-card-back p-6 flex flex-col justify-center bg-emerald-50 border-emerald-200">
+                            <h4 class="text-emerald-800 font-bold mb-2">Worked Example: Retrieve</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+                                "What a good one looks like": The student covers the 'Back' of the workbook page. They read the 'Front' prompt aloud and attempt to state the definition. They check their answer and mark it for confidence.
+                            </p>
+                            <div class="text-[10px] text-emerald-500 font-bold uppercase">Click to flip back</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow-connector hidden md:block">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </div>
+                <div class="mobile-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </div>
+            </div>
+
+            <!-- STEP 4: REPEAT -->
+            <div class="relative group">
+                <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <!-- FRONT -->
+                        <div class="flip-card-front bg-white p-6 border-t-4 border-indigo-500">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4 text-indigo-600 mx-auto">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 9 3-3 3 3"/><path d="M15 6v6a6 6 0 0 1-6 6H5"/><path d="m9 15-3 3 3 3"/><path d="M6 18h4a6 6 0 0 0 6-6V6"/></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">4. Repeat</h2>
+                            <h3 class="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-3">Back to Front</h3>
+                            <p class="text-slate-600 text-sm mb-4">Reinforce using cards on <strong>Pages 4 & 5</strong>.</p>
+                            <ul class="text-left text-xs text-slate-500 space-y-2 w-full bg-slate-50 p-3 rounded-lg flex-grow">
+                                <li class="flex items-start"><span class="mr-2 text-indigo-500">•</span><span>Look at the Answer (Back) first.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-indigo-500">•</span><span>Try to recall the Question (Front).</span></li>
+                            </ul>
+                            <div class="mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-widest italic">Click to see example</div>
+                        </div>
+                        <!-- BACK -->
+                        <div class="flip-card-back p-6 flex flex-col justify-center bg-indigo-50 border-indigo-200">
+                            <h4 class="text-indigo-800 font-bold mb-2">Worked Example: Repeat</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+                                "What a good one looks like": The student covers the 'Front' of the workbook. They read the detailed definition on the 'Back' and must identify exactly which keyword or concept it relates to, ensuring dual-coding.
+                            </p>
+                            <div class="text-[10px] text-indigo-500 font-bold uppercase">Click to flip back</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer Note -->
+    <div class="mt-16 text-center text-slate-400 text-sm max-w-2xl italic">
+        <p>Interactive Infographic based on the "What a Good One Looks Like" worked examples from Page 1 of the ILT Workbook.</p>
+    </div>
+
+</body>
+</html>
